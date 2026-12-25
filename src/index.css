@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-orbi-bg: var(--orbi-bg);
+  --color-orbi-surface: var(--orbi-surface);
+  --color-orbi-surface-elevated: var(--orbi-surface-elevated);
+  --color-orbi-sidebar: var(--orbi-sidebar);
+  --color-orbi-surface-hover: var(--orbi-surface-hover);
+  --color-orbi-border: var(--orbi-border);
+  --color-orbi-border-strong: var(--orbi-border-strong);
+
+  --color-orbi-accent: var(--orbi-accent);
+  --color-orbi-accent-strong: var(--orbi-accent-strong);
+  --color-orbi-accent-light: var(--orbi-accent-light);
+  --color-orbi-accent-glow: var(--orbi-accent-glow);
+
+  --color-orbi-danger: var(--orbi-danger);
+  --color-orbi-warning: var(--orbi-warning);
+  --color-orbi-success: var(--orbi-success);
+  --color-orbi-info: var(--orbi-info);
+
+  --color-orbi-text: var(--orbi-text);
+  --color-orbi-text-secondary: var(--orbi-text-secondary);
+  --color-orbi-text-muted: var(--orbi-text-muted);
+}
+
+:root {
+  color-scheme: light;
+  --orbi-bg: #F7F8FA;
+  --orbi-surface: #FFFFFF;
+  --orbi-surface-elevated: #F3F5F8;
+  --orbi-sidebar: #FFFFFF;
+  --orbi-surface-hover: rgba(15, 23, 42, 0.042);
+  --orbi-border: #E5E8EE;
+  --orbi-border-strong: #CDD4DF;
+
+  --orbi-accent: #0B57D0;
+  --orbi-accent-strong: #0842A0;
+  --orbi-accent-light: #2563EB;
+  --orbi-accent-glow: rgba(11, 87, 208, 0.085);
+
+  --orbi-danger: #DC2626;
+  --orbi-warning: #B45309;
+  --orbi-success: #047857;
+  --orbi-info: #1D4ED8;
+
+  --orbi-text: #0F172A;
+  --orbi-text-secondary: #334155;
+  --orbi-text-muted: #64748B;
+}
+
+.dark {
+  color-scheme: dark;
+  --orbi-bg: #090D14;
+  --orbi-surface: #0F1520;
+  --orbi-surface-elevated: #161E2E;
+  --orbi-sidebar: #0C111B;
+  --orbi-surface-hover: rgba(148, 163, 184, 0.085);
+  --orbi-border: rgba(148, 163, 184, 0.13);
+  --orbi-border-strong: rgba(148, 163, 184, 0.24);
+
+  --orbi-accent: #3B82F6;
+  --orbi-accent-strong: #2563EB;
+  --orbi-accent-light: #60A5FA;
+  --orbi-accent-glow: rgba(59, 130, 246, 0.15);
+
+  --orbi-danger: #F87171;
+  --orbi-warning: #FBBF24;
+  --orbi-success: #34D399;
+  --orbi-info: #60A5FA;
+
+  --orbi-text: #F1F5F9;
+  --orbi-text-secondary: #CBD5E1;
+  --orbi-text-muted: #94A3B8;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--orbi-bg);
+    color: var(--orbi-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.006em;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.36) transparent;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--orbi-accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.34);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Gentle motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.orbi-message-glow {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}

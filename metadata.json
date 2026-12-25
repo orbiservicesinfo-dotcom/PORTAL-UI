@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix  ORBI Node Control - UI Referenced 2",
+  "description": "Secure institutional control portal for ORBI Financial OS operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

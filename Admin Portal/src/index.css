@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ORBI institutional blue: calm enough for dense operational work. */
+  --color-orbi-bg: #F5F8FC;
+  --color-orbi-surface: #FFFFFF;
+  --color-orbi-sidebar: #F1F6FC;
+  --color-orbi-surface-hover: rgba(14, 90, 167, 0.055);
+  --color-orbi-border: rgba(17, 65, 113, 0.12);
+  
+  --color-orbi-accent: #0E5AA7;
+  --color-orbi-accent-strong: #084785;
+  --color-orbi-accent-light: #2D83D5;
+  --color-orbi-accent-glow: rgba(14, 90, 167, 0.10);
+  --color-orbi-danger: #DC2626;  /* High contrast red */
+  --color-orbi-warning: #D97706; /* High contrast warning */
+  --color-orbi-success: #059669; /* High contrast emerald */
+  --color-orbi-info: #1D4ED8;    /* High contrast blue */
+  
+  --color-orbi-text: #102A43;
+  --color-orbi-text-muted: #64748B;
+}
+
+body {
+  background-color: var(--color-orbi-bg);
+  color: var(--color-orbi-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* 4. Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes orbi-message-pulse {
+  0%, 100% {
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.20), 0 0 0 0 rgba(14, 90, 167, 0.34);
+  }
+  50% {
+    box-shadow: 0 24px 55px rgba(15, 23, 42, 0.24), 0 0 0 16px rgba(14, 90, 167, 0);
+  }
+}
+
+.orbi-message-glow {
+  animation: orbi-message-pulse 2.4s ease-in-out infinite;
+}
+
+/* Portal-wide operational canvas.
+   Many screens were originally capped at 6xl/7xl, which made dense banking
+   cards feel cramped on desktop. Keep dialogs/auth forms untouched, but let
+   authenticated workspaces breathe. */
+.orbi-wide-shell :is(.max-w-6xl, .max-w-7xl) {
+  max-width: 1760px !important;
+}
+
+.orbi-wide-shell :is(.grid, .flex) > * {
+  min-width: 0;
+}
+
+.orbi-wide-shell :is(article, section, table, pre, textarea, input, select) {
+  max-width: 100%;
+}
+
+.orbi-wide-shell :is(p, span, div, td, th) {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .orbi-wide-shell :is(.xl\:grid-cols-3, .xl\:grid-cols-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

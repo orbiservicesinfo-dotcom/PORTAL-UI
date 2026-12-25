@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="https://media-stock.orbifinancial.com/ORBI_LOGO_Blue.png" />
+    <link rel="apple-touch-icon" href="https://media-stock.orbifinancial.com/ORBI_LOGO_Blue.png" />
+    <title>ORBI Node Control</title>
+    <meta name="description" content="Secure institutional control portal for ORBI Financial OS operations." />
+    <meta property="og:title" content="ORBI Node Control" />
+    <meta property="og:description" content="Secure institutional control portal for ORBI Financial OS operations." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="application-name" content="ORBI Node Control" />
+    <meta name="theme-color" content="#0B0F17" />
+    <script>
+      try {
+        if (localStorage.getItem('orbi_portal_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
